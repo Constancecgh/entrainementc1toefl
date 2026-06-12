@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEFL — Exercices Interactifs</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0c1824;--navy:#152242;--blue:#1d6fdc;--blue-l:#e8f0fe;
+  --teal:#0d7377;--teal-l:#e0f7f7;--purple:#5b21b6;--purple-l:#ede9fe;
+  --amber:#b45309;--amber-l:#fffbeb;--green:#15803d;--green-l:#f0fdf4;
+  --red:#b91c1c;--red-l:#fff1f2;--gold:#c8922a;--gold-l:#f4d98a;
+  --ivory:#f8f3e8;--border:#e2e8f0;--gray:#64748b;--text:#1e293b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--ivory);color:var(--text);min-height:100vh;}
+
+.header{background:linear-gradient(135deg,var(--ink),var(--navy));padding:28px 24px;text-align:center;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(29,111,220,.2),transparent 60%),radial-gradient(ellipse at 70% 20%,rgba(200,146,42,.1),transparent 50%);}
+.header h1{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,38px);color:white;font-weight:900;position:relative;margin-bottom:5px;}
+.header h1 span{color:var(--gold-l);font-style:italic;font-weight:400;}
+.header p{color:rgba(255,255,255,.4);font-size:13px;position:relative;margin-bottom:18px;}
+.score-banner{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;}
+.score-pill{background:rgba(255,255,255,.08);border:1px solid rgba(200,146,42,.25);border-radius:100px;padding:5px 14px;color:rgba(255,255,255,.6);font-size:12px;display:flex;align-items:center;gap:5px;}
+.score-pill strong{color:var(--gold-l);font-size:14px;}
+
+.tabs{display:flex;gap:0;background:white;border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:12px 16px;font-size:12px;font-weight:500;color:var(--gray);cursor:pointer;border:none;background:none;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;display:flex;align-items:center;gap:5px;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue);}
+
+.main{max-width:840px;margin:0 auto;padding:24px 16px 60px;}
+.progress-bar{height:4px;background:var(--border);border-radius:100px;margin-bottom:18px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),#60a5fa);border-radius:100px;transition:width .4s;}
+
+.ex-card{background:white;border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.ex-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px;}
+.ex-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;margin-top:2px;}
+.badge-g{background:var(--blue-l);color:var(--blue);}
+.badge-v{background:var(--purple-l);color:var(--purple);}
+.badge-r{background:var(--teal-l);color:var(--teal);}
+.badge-w{background:var(--amber-l);color:var(--amber);}
+.badge-s{background:var(--green-l);color:var(--green);}
+.badge-l{background:#fce8e8;color:var(--red);}
+.ex-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--navy);}
+.ex-sub{font-size:12px;color:var(--gray);margin-top:2px;}
+
+.passage{background:var(--ivory);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:12px 14px;font-size:13.5px;line-height:1.75;color:var(--text);margin-bottom:18px;font-style:italic;}
+
+.question{margin-bottom:22px;}
+.q-label{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:10px;display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.q-num{width:22px;height:22px;border-radius:50%;background:var(--navy);color:white;font-size:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-weight:700;}
+
+.fill-input{width:100%;border:2px solid var(--border);border-radius:8px;padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);transition:border-color .2s;outline:none;background:white;}
+.fill-input:focus{border-color:var(--blue);}
+.fill-input.correct{border-color:var(--green);background:var(--green-l);}
+.fill-input.wrong{border-color:var(--red);background:var(--red-l);}
+
+.options{display:flex;flex-direction:column;gap:7px;}
+.option{display:flex;align-items:center;gap:10px;padding:10px 13px;border:2px solid var(--border);border-radius:9px;cursor:pointer;transition:all .15s;font-size:13.5px;color:var(--text);background:white;}
+.option:hover{border-color:var(--blue);background:var(--blue-l);}
+.option.selected{border-color:var(--blue);background:var(--blue-l);}
+.option.correct{border-color:var(--green);background:var(--green-l);color:var(--green);font-weight:500;}
+.option.wrong{border-color:var(--red);background:var(--red-l);color:var(--red);}
+.opt-letter{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;transition:all .15s;}
+.option.selected .opt-letter{border-color:var(--blue);background:var(--blue);color:white;}
+.option.correct .opt-letter{border-color:var(--green);background:var(--green);color:white;}
+.option.wrong .opt-letter{border-color:var(--red);background:var(--red);color:white;}
+
+.feedback{margin-top:9px;padding:9px 13px;border-radius:8px;font-size:13px;line-height:1.6;display:none;}
+.feedback.show{display:block;}
+.feedback.correct{background:var(--green-l);color:var(--green);border:1px solid #bbf7d0;}
+.feedback.wrong{background:var(--red-l);color:var(--red);border:1px solid #fecaca;}
+
+.btn-check{margin-top:12px;padding:9px 22px;background:var(--navy);color:white;border:none;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;}
+.btn-check:hover{background:var(--blue);}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+
+.section{display:none;}
+.section.active{display:block;}
+
+/* TIMER */
+.timer-card{background:var(--navy);border-radius:14px;padding:24px;margin-bottom:18px;text-align:center;color:white;}
+.timer-display{font-family:'Playfair Display',serif;font-size:64px;font-weight:900;color:var(--gold-l);line-height:1;margin:12px 0;}
+.timer-label{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:16px;}
+.timer-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.timer-btn{padding:9px 22px;border:1px solid rgba(255,255,255,.2);color:white;background:none;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;}
+.timer-btn:hover{background:rgba(255,255,255,.1);}
+.timer-btn.primary{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:600;}
+.timer-phases{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:16px;}
+.phase{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:all .2s;}
+.phase:hover,.phase.active{border-color:var(--gold-l);background:rgba(200,146,42,.15);}
+.phase-name{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.5);margin-bottom:4px;}
+.phase-time{font-size:20px;font-weight:700;color:var(--gold-l);}
+.phase-desc{font-size:10px;color:rgba(255,255,255,.3);margin-top:2px;}
+
+/* SPEAKING PROMPT */
+.speaking-card{background:linear-gradient(135deg,var(--purple),#7c3aed);border-radius:14px;padding:24px;margin-bottom:18px;color:white;}
+.speaking-q{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:400;font-style:italic;line-height:1.5;margin:12px 0;}
+.speaking-meta{font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px;}
+.speaking-tip{background:rgba(255,255,255,.08);border-radius:8px;padding:10px 14px;font-size:12px;color:rgba(255,255,255,.6);line-height:1.6;margin-top:12px;}
+
+/* WRITING CHECKER */
+.textarea-wrap{position:relative;}
+.writing-area{width:100%;min-height:160px;border:2px solid var(--border);border-radius:10px;padding:12px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);resize:vertical;outline:none;transition:border-color .2s;background:white;line-height:1.7;}
+.writing-area:focus{border-color:var(--blue);}
+.word-count{text-align:right;font-size:12px;color:var(--gray);margin-top:5px;}
+.word-count span{font-weight:600;color:var(--navy);}
+.checklist{background:var(--ivory);border-radius:10px;padding:14px;margin-top:12px;}
+.checklist-title{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;}
+.check-item{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;border-bottom:1px solid var(--border);}
+.check-item:last-child{border-bottom:none;}
+.check-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.dot-ok{background:var(--green);}
+.dot-warn{background:var(--amber);}
+.dot-bad{background:var(--red);}
+
+/* VOCAB FLASH */
+.flashcard{background:white;border:1px solid var(--border);border-radius:14px;padding:32px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;transition:all .3s;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.flashcard:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);}
+.flash-word{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.flash-hint{font-size:12px;color:var(--gray);margin-bottom:16px;}
+.flash-def{font-size:14px;color:var(--text);line-height:1.6;display:none;}
+.flash-ex{font-size:13px;color:var(--gray);font-style:italic;margin-top:8px;display:none;}
+.flashcard.revealed .flash-def{display:block;}
+.flashcard.revealed .flash-hint{display:none;}
+.flashcard.revealed .flash-ex{display:block;}
+.flash-nav{display:flex;gap:10px;justify-content:center;}
+.flash-btn{padding:8px 20px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:white;color:var(--text);transition:all .2s;}
+.flash-btn:hover{background:var(--navy);color:white;border-color:var(--navy);}
+.flash-counter{text-align:center;font-size:12px;color:var(--gray);margin-bottom:10px;}
+
+/* LISTENING */
+.listen-script{background:var(--ink);border-radius:10px;padding:16px;color:rgba(255,255,255,.7);font-size:13.5px;line-height:1.8;font-style:italic;margin-bottom:16px;position:relative;}
+.listen-badge{position:absolute;top:10px;right:10px;background:var(--red);color:white;font-size:10px;padding:3px 8px;border-radius:100px;font-weight:700;}
+
+/* ERROR FINDER */
+.error-sentence{background:var(--ivory);border:2px solid var(--border);border-radius:10px;padding:14px;font-size:14px;line-height:1.8;margin-bottom:12px;}
+.error-word{cursor:pointer;padding:2px 4px;border-radius:4px;transition:background .15s;}
+.error-word:hover{background:var(--amber-l);}
+.error-word.selected{background:var(--amber-l);border-bottom:2px solid var(--amber);}
+.error-word.correct-pick{background:var(--red-l);border-bottom:2px solid var(--red);}
+.error-word.wrong-pick{background:var(--green-l);border-bottom:2px solid var(--green);}
+
+@media(max-width:600px){
+  .tab{padding:9px 12px;font-size:11px;}
+  .ex-card{padding:16px;}
+  .timer-display{font-size:48px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>TOEFL — <span>Exercices Interactifs</span></h1>
+  <p>Grammaire &bull; Vocabulaire &bull; Reading &bull; Writing &bull; Speaking &bull; Listening</p>
+  <div class="score-banner">
+    <div class="score-pill">&#127919; Score <strong id="session-score">0%</strong></div>
+    <div class="score-pill">&#10003; <strong id="correct-count">0</strong> correctes</div>
+    <div class="score-pill">&#10007; <strong id="wrong-count">0</strong> fausses</div>
+    <div class="score-pill">&#128197; <strong id="total-count">0</strong> total</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showSec('grammar',this)">&#9998; Grammaire</button>
+  <button class="tab" onclick="showSec('subord',this)">&#128279; Subordonnees</button>
+  <button class="tab" onclick="showSec('modaux',this)">&#9881; Modaux</button>
+  <button class="tab" onclick="showSec('vocab',this)">&#128218; Vocabulaire</button>
+  <button class="tab" onclick="showSec('flash',this)">&#9889; Flashcards</button>
+  <button class="tab" onclick="showSec('reading',this)">&#128214; Reading</button>
+  <button class="tab" onclick="showSec('writing',this)">&#9997; Writing</button>
+  <button class="tab" onclick="showSec('speaking',this)">&#128483; Speaking</button>
+  <button class="tab" onclick="showSec('listening',this)">&#127911; Listening</button>
+  <button class="tab" onclick="showSec('errors',this)">&#128270; Trouve l'erreur</button>
+  <button class="tab" onclick="showSec('timer',this)">&#9203; Chrono TOEFL</button>
+</div>
+
+<div class="main">
+  <div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+
+  <!-- GRAMMAIRE -->
+  <div class="section active" id="section-grammar">
+    <div class="ex-card">
+      <div class="ex-header"><span class="ex-badge badge-g">Grammaire</span><div><div class="ex-title">Voix Passive</div><div class="ex-sub">Transforme — passive = BE + PP</div></div></div>
+      <div class="question"><div class="q-label"><div class="q-num">1</div>Forme passive de : "Researchers have linked social media to anxiety."</div>
+      <input class="fill-input" id="g1-ans" placeholder="Social media has been..."><div class="feedback" id="g1-fb"></div>
+      <div class="btn-row"><button class="btn-check" onclick="chkFill('g1','social media has been linked to anxiety','has been linked to anxiety by researchers')">Verifier</button></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">2</div>Forme passive de : "Doctors will publish the results next year."</div>
+      <input class="fill-input" id="g2-ans" placeholder="The results will be..."><div class="feedback" id="g2-fb"></div>
+      <div class="btn-row"><button class="btn-check" onclick="chkFill('g2','the results will be published','results will be published')">Verifier</button></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">3</div>Choisis la forme CORRECTE :</div>
+      <div class="options" id="g3-opts">
+        <div class="option" onclick="mcq('g3',this,'B')" data-val="A"><div class="opt-letter">A</div>It have been shown that social media affects sleep.</div>
+        <div class="option" onclick="mcq('g3',this,'B')" data-val="B"><div class="opt-letter">B</div>It has been shown that social media affects sleep.</div>
+        <div class="option" onclick="mcq('g3',this,'B')" data-val="C"><div class="opt-letter">C</div>It is been shown that social media affects sleep.</div>
+        <div class="option" onclick="mcq('g3',this,'B')" data-val="D"><div class="opt-letter">D</div>It was been shown that social media affects sleep.</div>
+      </div><div class="feedback" id="g3-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">4</div>Choisis la forme CORRECTE :</div>
+      <div class="options" id="g4-opts">
+        <div class="option" onclick="mcq('g4',this,'C')" data-val="A"><div class="opt-letter">A</div>The causes of Rome's fall is debating by historians.</div>
+        <div class="option" onclick="mcq('g4',this,'C')" data-val="B"><div class="opt-letter">B</div>The causes of Rome's fall are debating by historians.</div>
+        <div class="option" onclick="mcq('g4',this,'C')" data-val="C"><div class="opt-letter">C</div>The causes of Rome's fall are debated by historians.</div>
+        <div class="option" onclick="mcq('g4',this,'C')" data-val="D"><div class="opt-letter">D</div>The causes of Rome's fall have debated by historians.</div>
+      </div><div class="feedback" id="g4-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">5</div>Forme passive de : "Scientists are currently studying dark matter."</div>
+      <input class="fill-input" id="g5-ans" placeholder="Dark matter is being..."><div class="feedback" id="g5-fb"></div>
+      <div class="btn-row"><button class="btn-check" onclick="chkFill('g5','dark matter is being studied','is being studied by scientists')">Verifier</button></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">6</div>Quelle phrase utilise correctement le modal passif ?</div>
+      <div class="options" id="g6-opts">
+        <div class="option" onclick="mcq('g6',this,'B')" data-val="A"><div class="opt-letter">A</div>It can argued that Rome fell gradually.</div>
+        <div class="option" onclick="mcq('g6',this,'B')" data-val="B"><div class="opt-letter">B</div>It can be argued that Rome fell gradually.</div>
+        <div class="option" onclick="mcq('g6',this,'B')" data-val="C"><div class="opt-letter">C</div>It can be argue that Rome fell gradually.</div>
+        <div class="option" onclick="mcq('g6',this,'B')" data-val="D"><div class="opt-letter">D</div>It cans be argued that Rome fell gradually.</div>
+      </div><div class="feedback" id="g6-fb"></div></div>
+    </div>
+  </div>
+
+  <!-- SUBORDONNEES -->
+  <div class="section" id="section-subord">
+    <div class="ex-card">
+      <div class="ex-header"><span class="ex-badge badge-g">Fiche 4</span><div><div class="ex-title">Subordonnees Complexes</div><div class="ex-sub">Although / While / Given that / Provided that / Whereas / Assuming that / As long as / Even though</div></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">1</div>___ Rome had a powerful army, it eventually fell.</div>
+      <div class="options" id="s1-opts">
+        <div class="option" onclick="mcq('s1',this,'A')" data-val="A"><div class="opt-letter">A</div>Although</div>
+        <div class="option" onclick="mcq('s1',this,'A')" data-val="B"><div class="opt-letter">B</div>Given that</div>
+        <div class="option" onclick="mcq('s1',this,'A')" data-val="C"><div class="opt-letter">C</div>Whereas</div>
+        <div class="option" onclick="mcq('s1',this,'A')" data-val="D"><div class="opt-letter">D</div>Provided that</div>
+      </div><div class="feedback" id="s1-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">2</div>___ the evidence is limited, scholars continue to debate.</div>
+      <div class="options" id="s2-opts">
+        <div class="option" onclick="mcq('s2',this,'C')" data-val="A"><div class="opt-letter">A</div>While</div>
+        <div class="option" onclick="mcq('s2',this,'C')" data-val="B"><div class="opt-letter">B</div>Although</div>
+        <div class="option" onclick="mcq('s2',this,'C')" data-val="C"><div class="opt-letter">C</div>Given that</div>
+        <div class="option" onclick="mcq('s2',this,'C')" data-val="D"><div class="opt-letter">D</div>Even though</div>
+      </div><div class="feedback" id="s2-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">3</div>___ governments invest in research, scientific progress will accelerate.</div>
+      <div class="options" id="s3-opts">
+        <div class="option" onclick="mcq('s3',this,'B')" data-val="A"><div class="opt-letter">A</div>Whereas</div>
+        <div class="option" onclick="mcq('s3',this,'B')" data-val="B"><div class="opt-letter">B</div>Provided that</div>
+        <div class="option" onclick="mcq('s3',this,'B')" data-val="C"><div class="opt-letter">C</div>Although</div>
+        <div class="option" onclick="mcq('s3',this,'B')" data-val="D"><div class="opt-letter">D</div>While</div>
+      </div><div class="feedback" id="s3-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">4</div>___ some historians emphasise military causes, others focus on economic factors.</div>
+      <div class="options" id="s4-opts">
+        <div class="option" onclick="mcq('s4',this,'D')" data-val="A"><div class="opt-letter">A</div>Although</div>
+        <div class="option" onclick="mcq('s4',this,'D')" data-val="B"><div class="opt-letter">B</div>Given that</div>
+        <div class="option" onclick="mcq('s4',this,'D')" data-val="C"><div class="opt-letter">C</div>Provided that</div>
+        <div class="option" onclick="mcq('s4',this,'D')" data-val="D"><div class="opt-letter">D</div>While</div>
+      </div><div class="feedback" id="s4-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">5</div>___ you study consistently every day, your score will improve significantly.</div>
+      <div class="options" id="s5-opts">
+        <div class="option" onclick="mcq('s5',this,'C')" data-val="A"><div class="opt-letter">A</div>Although</div>
+        <div class="option" onclick="mcq('s5',this,'C')" data-val="B"><div class="opt-letter">B</div>Whereas</div>
+        <div class="option" onclick="mcq('s5',this,'C')" data-val="C"><div class="opt-letter">C</div>As long as</div>
+        <div class="option" onclick="mcq('s5',this,'C')" data-val="D"><div class="opt-letter">D</div>Even though</div>
+      </div><div class="feedback" id="s5-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">6</div>Quelle phrase est INCORRECTE ?</div>
+      <div class="options" id="s6-opts">
+        <div class="option" onclick="mcq('s6',this,'C')" data-val="A"><div class="opt-letter">A</div>Although Rome was powerful, it eventually fell.</div>
+        <div class="option" onclick="mcq('s6',this,'C')" data-val="B"><div class="opt-letter">B</div>While social media connects people, it also isolates them.</div>
+        <div class="option" onclick="mcq('s6',this,'C')" data-val="C"><div class="opt-letter">C</div>Although Rome was powerful, but it eventually fell.</div>
+        <div class="option" onclick="mcq('s6',this,'C')" data-val="D"><div class="opt-letter">D</div>Provided that you study daily, you will improve.</div>
+      </div><div class="feedback" id="s6-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">7</div>Fusionne les 2 phrases avec EVEN THOUGH :<br>The evidence was compelling. / Scholars remained cautious.</div>
+      <input class="fill-input" id="s7-ans" placeholder="Scholars remained cautious even though..."><div class="feedback" id="s7-fb"></div>
+      <div class="btn-row"><button class="btn-check" onclick="chkFill('s7','even though','even though the evidence was compelling')">Verifier</button></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">8</div>Fusionne avec WHEREAS :<br>Wolves approached humans. / Cats were domesticated differently.</div>
+      <input class="fill-input" id="s8-ans" placeholder="Whereas wolves..."><div class="feedback" id="s8-fb"></div>
+      <div class="btn-row"><button class="btn-check" onclick="chkFill('s8','whereas','while')">Verifier</button></div></div>
+    </div>
+  </div>
+
+  <!-- MODAUX -->
+  <div class="section" id="section-modaux">
+    <div class="ex-card">
+      <div class="ex-header"><span class="ex-badge badge-g">Modaux</span><div><div class="ex-title">Modaux C1</div><div class="ex-sub">May / Might / Could / Must / Should / Would + have + PP</div></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">1</div>Wolves ___ have initiated domestication. (possibilite passe)</div>
+      <div class="options" id="m1-opts">
+        <div class="option" onclick="mcq('m1',this,'A')" data-val="A"><div class="opt-letter">A</div>may</div>
+        <div class="option" onclick="mcq('m1',this,'A')" data-val="B"><div class="opt-letter">B</div>should</div>
+        <div class="option" onclick="mcq('m1',this,'A')" data-val="C"><div class="opt-letter">C</div>would</div>
+        <div class="option" onclick="mcq('m1',this,'A')" data-val="D"><div class="opt-letter">D</div>shall</div>
+      </div><div class="feedback" id="m1-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">2</div>Without antibiotics, thousands ___ have died. (conditionnel passe)</div>
+      <div class="options" id="m2-opts">
+        <div class="option" onclick="mcq('m2',this,'C')" data-val="A"><div class="opt-letter">A</div>must</div>
+        <div class="option" onclick="mcq('m2',this,'C')" data-val="B"><div class="opt-letter">B</div>should</div>
+        <div class="option" onclick="mcq('m2',this,'C')" data-val="C"><div class="opt-letter">C</div>would</div>
+        <div class="option" onclick="mcq('m2',this,'C')" data-val="D"><div class="opt-letter">D</div>may</div>
+      </div><div class="feedback" id="m2-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">3</div>It ___ be argued that corruption caused Rome's fall. (hedging)</div>
+      <div class="options" id="m3-opts">
+        <div class="option" onclick="mcq('m3',this,'B')" data-val="A"><div class="opt-letter">A</div>must</div>
+        <div class="option" onclick="mcq('m3',this,'B')" data-val="B"><div class="opt-letter">B</div>can</div>
+        <div class="option" onclick="mcq('m3',this,'B')" data-val="C"><div class="opt-letter">C</div>shall</div>
+        <div class="option" onclick="mcq('m3',this,'B')" data-val="D"><div class="opt-letter">D</div>would</div>
+      </div><div class="feedback" id="m3-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">4</div>The emperor ___ have known — the signs were everywhere. (certitude logique)</div>
+      <div class="options" id="m4-opts">
+        <div class="option" onclick="mcq('m4',this,'A')" data-val="A"><div class="opt-letter">A</div>must</div>
+        <div class="option" onclick="mcq('m4',this,'A')" data-val="B"><div class="opt-letter">B</div>may</div>
+        <div class="option" onclick="mcq('m4',this,'A')" data-val="C"><div class="opt-letter">C</div>could</div>
+        <div class="option" onclick="mcq('m4',this,'A')" data-val="D"><div class="opt-letter">D</div>would</div>
+      </div><div class="feedback" id="m4-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">5</div>Laquelle est INCORRECTE ?</div>
+      <div class="options" id="m5-opts">
+        <div class="option" onclick="mcq('m5',this,'C')" data-val="A"><div class="opt-letter">A</div>It can be argued that Rome fell gradually.</div>
+        <div class="option" onclick="mcq('m5',this,'C')" data-val="B"><div class="opt-letter">B</div>Wolves may have initiated the process.</div>
+        <div class="option" onclick="mcq('m5',this,'C')" data-val="C"><div class="opt-letter">C</div>She can speaks three languages.</div>
+        <div class="option" onclick="mcq('m5',this,'C')" data-val="D"><div class="opt-letter">D</div>This might explain the rapid decline.</div>
+      </div><div class="feedback" id="m5-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">6</div>Ecris avec SHOULD HAVE (reproche) : "Scientists didn't publish earlier — they had all the data."</div>
+      <input class="fill-input" id="m6-ans" placeholder="Scientists should have..."><div class="feedback" id="m6-fb"></div>
+      <div class="btn-row"><button class="btn-check" onclick="chkFill('m6','should have published','scientists should have published')">Verifier</button></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">7</div>Ecris avec WOULD HAVE (conditionnel type 3) : "Rome did not survive because the emperors were corrupt."</div>
+      <input class="fill-input" id="m7-ans" placeholder="Rome would have survived if..."><div class="feedback" id="m7-fb"></div>
+      <div class="btn-row"><button class="btn-check" onclick="chkFill('m7','would have survived if','would have survived had')">Verifier</button></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">8</div>___ have + PP — quel modal exprime une OBLIGATION non respectee dans le passe ?</div>
+      <div class="options" id="m8-opts">
+        <div class="option" onclick="mcq('m8',this,'B')" data-val="A"><div class="opt-letter">A</div>may</div>
+        <div class="option" onclick="mcq('m8',this,'B')" data-val="B"><div class="opt-letter">B</div>should</div>
+        <div class="option" onclick="mcq('m8',this,'B')" data-val="C"><div class="opt-letter">C</div>would</div>
+        <div class="option" onclick="mcq('m8',this,'B')" data-val="D"><div class="opt-letter">D</div>must</div>
+      </div><div class="feedback" id="m8-fb"></div></div>
+    </div>
+  </div>
+
+  <!-- VOCABULAIRE -->
+  <div class="section" id="section-vocab">
+    <div class="ex-card">
+      <div class="ex-header"><span class="ex-badge badge-v">Vocabulaire</span><div><div class="ex-title">Mots Academiques C1</div><div class="ex-sub">Tires des passages TOEFL — scholars, contend, undermine, mutually beneficial...</div></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">1</div>Que signifie <b>scholars</b> ?</div>
+      <div class="options" id="v1-opts">
+        <div class="option" onclick="mcq('v1',this,'B')" data-val="A"><div class="opt-letter">A</div>Etudiants en premiere annee</div>
+        <div class="option" onclick="mcq('v1',this,'B')" data-val="B"><div class="opt-letter">B</div>Chercheurs / universitaires</div>
+        <div class="option" onclick="mcq('v1',this,'B')" data-val="C"><div class="opt-letter">C</div>Journalistes scientifiques</div>
+        <div class="option" onclick="mcq('v1',this,'B')" data-val="D"><div class="opt-letter">D</div>Professeurs de lycee</div>
+      </div><div class="feedback" id="v1-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">2</div>Quel mot signifie "remettre en cause / affaiblir" ?</div>
+      <div class="options" id="v2-opts">
+        <div class="option" onclick="mcq('v2',this,'C')" data-val="A"><div class="opt-letter">A</div>facilitate</div>
+        <div class="option" onclick="mcq('v2',this,'C')" data-val="B"><div class="opt-letter">B</div>acknowledge</div>
+        <div class="option" onclick="mcq('v2',this,'C')" data-val="C"><div class="opt-letter">C</div>undermine</div>
+        <div class="option" onclick="mcq('v2',this,'C')" data-val="D"><div class="opt-letter">D</div>attribute</div>
+      </div><div class="feedback" id="v2-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">3</div>Quelle phrase utilise correctement <b>contend</b> ?</div>
+      <div class="options" id="v3-opts">
+        <div class="option" onclick="mcq('v3',this,'B')" data-val="A"><div class="opt-letter">A</div>The lecturer contends Rome.</div>
+        <div class="option" onclick="mcq('v3',this,'B')" data-val="B"><div class="opt-letter">B</div>The lecturer contends that Rome fell gradually.</div>
+        <div class="option" onclick="mcq('v3',this,'B')" data-val="C"><div class="opt-letter">C</div>The lecturer is contending Rome fell gradually.</div>
+        <div class="option" onclick="mcq('v3',this,'B')" data-val="D"><div class="opt-letter">D</div>The lecturer contended Rome to fall gradually.</div>
+      </div><div class="feedback" id="v3-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">4</div>Que signifie <b>mutually beneficial</b> ?</div>
+      <div class="options" id="v4-opts">
+        <div class="option" onclick="mcq('v4',this,'C')" data-val="A"><div class="opt-letter">A</div>Benefique uniquement pour les humains</div>
+        <div class="option" onclick="mcq('v4',this,'C')" data-val="B"><div class="opt-letter">B</div>Benefique dans certaines conditions</div>
+        <div class="option" onclick="mcq('v4',this,'C')" data-val="C"><div class="opt-letter">C</div>Benefique pour les deux parties</div>
+        <div class="option" onclick="mcq('v4',this,'C')" data-val="D"><div class="opt-letter">D</div>Benefique a long terme seulement</div>
+      </div><div class="feedback" id="v4-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">5</div>THAT ou THAN ? — "The text argues ___ Rome fell."</div>
+      <div class="options" id="v5-opts">
+        <div class="option" onclick="mcq('v5',this,'A')" data-val="A"><div class="opt-letter">A</div>that</div>
+        <div class="option" onclick="mcq('v5',this,'A')" data-val="B"><div class="opt-letter">B</div>than</div>
+      </div><div class="feedback" id="v5-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">6</div>THAT ou THAN ? — "The decline was more gradual ___ expected."</div>
+      <div class="options" id="v6-opts">
+        <div class="option" onclick="mcq('v6',this,'B')" data-val="A"><div class="opt-letter">A</div>that</div>
+        <div class="option" onclick="mcq('v6',this,'B')" data-val="B"><div class="opt-letter">B</div>than</div>
+      </div><div class="feedback" id="v6-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">7</div>Quel mot est un faux ami pour les francophones ?</div>
+      <div class="options" id="v7-opts">
+        <div class="option" onclick="mcq('v7',this,'A')" data-val="A"><div class="opt-letter">A</div>process (pas processus)</div>
+        <div class="option" onclick="mcq('v7',this,'A')" data-val="B"><div class="opt-letter">B</div>important</div>
+        <div class="option" onclick="mcq('v7',this,'A')" data-val="C"><div class="opt-letter">C</div>natural</div>
+        <div class="option" onclick="mcq('v7',this,'A')" data-val="D"><div class="opt-letter">D</div>direct</div>
+      </div><div class="feedback" id="v7-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">8</div>Quel mot signifie "qui suit / posterieur" ?</div>
+      <div class="options" id="v8-opts">
+        <div class="option" onclick="mcq('v8',this,'C')" data-val="A"><div class="opt-letter">A</div>previous</div>
+        <div class="option" onclick="mcq('v8',this,'C')" data-val="B"><div class="opt-letter">B</div>concurrent</div>
+        <div class="option" onclick="mcq('v8',this,'C')" data-val="C"><div class="opt-letter">C</div>subsequent</div>
+        <div class="option" onclick="mcq('v8',this,'C')" data-val="D"><div class="opt-letter">D</div>preliminary</div>
+      </div><div class="feedback" id="v8-fb"></div></div>
+    </div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="section" id="section-flash">
+    <div class="ex-card">
+      <div class="ex-header"><span class="ex-badge badge-v">Flashcards</span><div><div class="ex-title">Vocabulaire Academique</div><div class="ex-sub">Clique pour voir la definition — 20 mots C1 essentiels</div></div></div>
+      <div class="flash-counter">Carte <span id="flash-num">1</span> / <span id="flash-total">20</span></div>
+      <div class="flashcard" id="flashcard" onclick="revealFlash()">
+        <div class="flash-word" id="flash-word">undermine</div>
+        <div class="flash-hint">Clique pour voir la definition</div>
+        <div class="flash-def" id="flash-def">Remettre en cause / affaiblir un argument ou une position</div>
+        <div class="flash-ex" id="flash-ex">"This evidence undermines the reading's main argument."</div>
+      </div>
+      <div class="flash-nav">
+        <button class="flash-btn" onclick="prevFlash()">&#8592; Precedent</button>
+        <button class="flash-btn" onclick="nextFlash()">Suivant &#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- READING -->
+  <div class="section" id="section-reading">
+    <div class="ex-card">
+      <div class="ex-header"><span class="ex-badge badge-r">Reading</span><div><div class="ex-title">Sentence Simplification + That vs Than</div><div class="ex-sub">Les pieges les plus frequents — exclusively / solely = presque toujours faux</div></div></div>
+
+      <div class="passage">"Although early astronomers believed the Earth to be the centre of the universe, the gradual accumulation of evidence eventually compelled scientists to abandon this view in favour of a heliocentric model."</div>
+
+      <div class="question"><div class="q-label"><div class="q-num">1</div>Sentence Simplification — Quelle option exprime le mieux l'idee essentielle ?</div>
+      <div class="options" id="r1-opts">
+        <div class="option" onclick="mcq('r1',this,'B')" data-val="A"><div class="opt-letter">A</div>Early astronomers were the first to develop the heliocentric model.</div>
+        <div class="option" onclick="mcq('r1',this,'B')" data-val="B"><div class="opt-letter">B</div>Scientists were forced to abandon the Earth-centred view as evidence accumulated.</div>
+        <div class="option" onclick="mcq('r1',this,'B')" data-val="C"><div class="opt-letter">C</div>Evidence has always supported the view that the Earth is at the centre.</div>
+        <div class="option" onclick="mcq('r1',this,'B')" data-val="D"><div class="opt-letter">D</div>Although scientists changed their view, early astronomers continued to believe in geocentrism.</div>
+      </div><div class="feedback" id="r1-fb"></div></div>
+
+      <div class="passage">"The rapid spread of the Black Death was facilitated not only by infected rats along trade routes, but also by the lack of medical knowledge that prevented authorities from implementing effective containment measures."</div>
+
+      <div class="question"><div class="q-label"><div class="q-num">2</div>Quelle option est fausse parce qu'elle utilise "exclusively" ?</div>
+      <div class="options" id="r2-opts">
+        <div class="option" onclick="mcq('r2',this,'C')" data-val="A"><div class="opt-letter">A</div>Trade routes and poor medical knowledge both contributed to the spread.</div>
+        <div class="option" onclick="mcq('r2',this,'C')" data-val="B"><div class="opt-letter">B</div>The disease spread because of trade routes and limited medical understanding.</div>
+        <div class="option" onclick="mcq('r2',this,'C')" data-val="C"><div class="opt-letter">C</div>Trade routes were exclusively responsible for spreading the Black Death.</div>
+        <div class="option" onclick="mcq('r2',this,'C')" data-val="D"><div class="opt-letter">D</div>Both trade and medical ignorance played a role in the epidemic.</div>
+      </div><div class="feedback" id="r2-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">3</div>The text argues ___ Rome fell due to military overextension.</div>
+      <div class="options" id="r3-opts">
+        <div class="option" onclick="mcq('r3',this,'A')" data-val="A"><div class="opt-letter">A</div>that</div>
+        <div class="option" onclick="mcq('r3',this,'A')" data-val="B"><div class="opt-letter">B</div>than</div>
+      </div><div class="feedback" id="r3-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">4</div>The decline was more gradual ___ historians had previously thought.</div>
+      <div class="options" id="r4-opts">
+        <div class="option" onclick="mcq('r4',this,'B')" data-val="A"><div class="opt-letter">A</div>that</div>
+        <div class="option" onclick="mcq('r4',this,'B')" data-val="B"><div class="opt-letter">B</div>than</div>
+      </div><div class="feedback" id="r4-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">5</div>Sentence Simplification :<br><i>"It was not the strength of the Roman legions that secured stability, but rather the sophisticated administrative and legal systems."</i></div>
+      <div class="options" id="r5-opts">
+        <div class="option" onclick="mcq('r5',this,'B')" data-val="A"><div class="opt-letter">A</div>Rome's military was the most important factor in maintaining stability.</div>
+        <div class="option" onclick="mcq('r5',this,'B')" data-val="B"><div class="opt-letter">B</div>Rome's stability depended more on its administrative systems than on its military.</div>
+        <div class="option" onclick="mcq('r5',this,'B')" data-val="C"><div class="opt-letter">C</div>Rome replaced its armies with legal systems to reduce costs.</div>
+        <div class="option" onclick="mcq('r5',this,'B')" data-val="D"><div class="opt-letter">D</div>Although Rome had strong legions, its legal systems were too complex.</div>
+      </div><div class="feedback" id="r5-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">6</div>It has been shown ___ social media affects sleep patterns.</div>
+      <div class="options" id="r6-opts">
+        <div class="option" onclick="mcq('r6',this,'A')" data-val="A"><div class="opt-letter">A</div>that</div>
+        <div class="option" onclick="mcq('r6',this,'A')" data-val="B"><div class="opt-letter">B</div>than</div>
+      </div><div class="feedback" id="r6-fb"></div></div>
+    </div>
+  </div>
+
+  <!-- WRITING -->
+  <div class="section" id="section-writing">
+    <div class="ex-card">
+      <div class="ex-header"><span class="ex-badge badge-w">Writing</span><div><div class="ex-title">Checklist Writing C1</div><div class="ex-sub">Ecris ton essai et verifie les criteres en temps reel</div></div></div>
+      <div class="passage">Sujet Integrated : Le texte argue que l'IA va detruire des emplois. La conference contredit en disant que l'IA va aussi creer de nouveaux emplois historiquement. Explique comment la conference remet en question le texte.</div>
+      <div class="textarea-wrap">
+        <textarea class="writing-area" id="writing-input" placeholder="While the reading passage argues that... however, the lecturer contends that..." oninput="analyzeWriting()"></textarea>
+        <div class="word-count">Mots : <span id="wc">0</span> / 225 (minimum 150)</div>
+      </div>
+      <div class="checklist">
+        <div class="checklist-title">Criteres C1 — verification automatique</div>
+        <div class="check-item"><div class="check-dot" id="dot-structure"></div><span id="txt-structure">Structure : intro + 3 corps de refutation</span></div>
+        <div class="check-item"><div class="check-dot" id="dot-length"></div><span id="txt-length">Longueur : 150-225 mots</span></div>
+        <div class="check-item"><div class="check-dot" id="dot-however"></div><span id="txt-however">However au debut d'un paragraphe</span></div>
+        <div class="check-item"><div class="check-dot" id="dot-contends"></div><span id="txt-contends">Verbes de rapport (argues/contends/maintains)</span></div>
+        <div class="check-item"><div class="check-dot" id="dot-that"></div><span id="txt-that">Structure "argues that" ou "contends that"</span></div>
+        <div class="check-item"><div class="check-dot" id="dot-furthermore"></div><span id="txt-furthermore">Connecteurs : Furthermore / Moreover / Additionally</span></div>
+        <div class="check-item"><div class="check-dot" id="dot-noopinion"></div><span id="txt-noopinion">Pas de "I think" ou "I believe" (Integrated !)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPEAKING -->
+  <div class="section" id="section-speaking">
+    <div class="ex-card">
+      <div class="ex-header"><span class="ex-badge badge-s">Speaking</span><div><div class="ex-title">Questions Speaking T1</div><div class="ex-sub">Preparation 15s — Reponse 45s — Template : Position + Arg1 + Arg2 + Conclusion</div></div></div>
+      <div class="speaking-card">
+        <div class="speaking-meta">Tache 1 — Question independante</div>
+        <div class="speaking-q" id="speaking-q">"Do you prefer studying alone or with others? Why?"</div>
+        <div class="speaking-tip">
+          <strong>Template :</strong> "In my opinion, [POSITION]. First and foremost, [ARG1]. For instance, [EXEMPLE]. Furthermore, [ARG2]. Therefore, I strongly believe that [CONCLUSION]."
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-check" onclick="newQuestion()">Nouvelle question &#8594;</button>
+        <button class="btn-check" style="background:var(--purple)" onclick="showTemplate()">Voir le template</button>
+      </div>
+      <div class="feedback" id="speaking-tip-fb" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-header"><span class="ex-badge badge-s">Connecteurs Speaking</span><div><div class="ex-title">Remplis les blancs</div><div class="ex-sub">Les connecteurs indispensables au Speaking T1</div></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">1</div>"___ and foremost, studying with others creates motivation."</div>
+      <div class="options" id="sp1-opts">
+        <div class="option" onclick="mcq('sp1',this,'B')" data-val="A"><div class="opt-letter">A</div>Last</div>
+        <div class="option" onclick="mcq('sp1',this,'B')" data-val="B"><div class="opt-letter">B</div>First</div>
+        <div class="option" onclick="mcq('sp1',this,'B')" data-val="C"><div class="opt-letter">C</div>Most</div>
+        <div class="option" onclick="mcq('sp1',this,'B')" data-val="D"><div class="opt-letter">D</div>Above</div>
+      </div><div class="feedback" id="sp1-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">2</div>"___, working in groups improves problem-solving skills."</div>
+      <div class="options" id="sp2-opts">
+        <div class="option" onclick="mcq('sp2',this,'C')" data-val="A"><div class="opt-letter">A</div>However</div>
+        <div class="option" onclick="mcq('sp2',this,'C')" data-val="B"><div class="opt-letter">B</div>Although</div>
+        <div class="option" onclick="mcq('sp2',this,'C')" data-val="C"><div class="opt-letter">C</div>Furthermore</div>
+        <div class="option" onclick="mcq('sp2',this,'C')" data-val="D"><div class="opt-letter">D</div>Despite</div>
+      </div><div class="feedback" id="sp2-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">3</div>"___, I strongly believe that studying with others is essential."</div>
+      <div class="options" id="sp3-opts">
+        <div class="option" onclick="mcq('sp3',this,'B')" data-val="A"><div class="opt-letter">A</div>Although</div>
+        <div class="option" onclick="mcq('sp3',this,'B')" data-val="B"><div class="opt-letter">B</div>Therefore</div>
+        <div class="option" onclick="mcq('sp3',this,'B')" data-val="C"><div class="opt-letter">C</div>However</div>
+        <div class="option" onclick="mcq('sp3',this,'B')" data-val="D"><div class="opt-letter">D</div>Given that</div>
+      </div><div class="feedback" id="sp3-fb"></div></div>
+    </div>
+  </div>
+
+  <!-- LISTENING -->
+  <div class="section" id="section-listening">
+    <div class="ex-card">
+      <div class="ex-header"><span class="ex-badge badge-l">Listening</span><div><div class="ex-title">Comprehension et Prise de Notes</div><div class="ex-sub">Lis la conference comme si tu l'ecoutais — repere les signaux oraux</div></div></div>
+      <div class="listen-script">
+        <span class="listen-badge">CONFERENCE</span>
+        "Good morning everyone. Today we're going to talk about the decline of the Roman Empire. <b>Now</b>, historians have traditionally focused on military causes. <b>However</b>, recent scholarship suggests something more interesting. <b>First of all</b>, it is important to note that Rome's borders were actually well-defended for centuries — the decline was gradual, not sudden. <b>Furthermore</b>, and this is crucial, many emperors who have been labelled corrupt were actually capable administrators under extraordinary pressure. <b>Finally</b>, concerning the barbarian invasions, contemporary scholars emphasise that the Germanic tribes did not destroy Rome — they integrated into it. <b>So</b>, to summarise, Rome's fall was less a violent collapse than a slow transformation."
+      </div>
+
+      <div class="question"><div class="q-label"><div class="q-num">1</div>Quel est le sujet principal de la conference ?</div>
+      <div class="options" id="l1-opts">
+        <div class="option" onclick="mcq('l1',this,'B')" data-val="A"><div class="opt-letter">A</div>Les invasions barbares comme cause principale de la chute de Rome</div>
+        <div class="option" onclick="mcq('l1',this,'B')" data-val="B"><div class="opt-letter">B</div>Une vision plus nuancee des causes de la chute de Rome</div>
+        <div class="option" onclick="mcq('l1',this,'B')" data-val="C"><div class="opt-letter">C</div>La corruption des empereurs romains</div>
+        <div class="option" onclick="mcq('l1',this,'B')" data-val="D"><div class="opt-letter">D</div>Les frontieres militaires de l'Empire romain</div>
+      </div><div class="feedback" id="l1-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">2</div>Quel signal oral indique que le prof change d'idee ou introduit un contraste ?</div>
+      <div class="options" id="l2-opts">
+        <div class="option" onclick="mcq('l2',this,'C')" data-val="A"><div class="opt-letter">A</div>First of all</div>
+        <div class="option" onclick="mcq('l2',this,'C')" data-val="B"><div class="opt-letter">B</div>So</div>
+        <div class="option" onclick="mcq('l2',this,'C')" data-val="C"><div class="opt-letter">C</div>However</div>
+        <div class="option" onclick="mcq('l2',this,'C')" data-val="D"><div class="opt-letter">D</div>Furthermore</div>
+      </div><div class="feedback" id="l2-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">3</div>Selon la conference, comment les tribus germaniques ont-elles affecte Rome ?</div>
+      <div class="options" id="l3-opts">
+        <div class="option" onclick="mcq('l3',this,'B')" data-val="A"><div class="opt-letter">A</div>Elles ont detruit les institutions romaines.</div>
+        <div class="option" onclick="mcq('l3',this,'B')" data-val="B"><div class="opt-letter">B</div>Elles se sont integrees dans les structures romaines.</div>
+        <div class="option" onclick="mcq('l3',this,'B')" data-val="C"><div class="opt-letter">C</div>Elles ont remplace les empereurs romains.</div>
+        <div class="option" onclick="mcq('l3',this,'B')" data-val="D"><div class="opt-letter">D</div>Elles ont impose leurs propres lois a Rome.</div>
+      </div><div class="feedback" id="l3-fb"></div></div>
+
+      <div class="question"><div class="q-label"><div class="q-num">4</div>Quelle est la conclusion principale du prof (derniere phrase) ?</div>
+      <div class="options" id="l4-opts">
+        <div class="option" onclick="mcq('l4',this,'C')" data-val="A"><div class="opt-letter">A</div>Rome est tombee a cause de la corruption des empereurs.</div>
+        <div class="option" onclick="mcq('l4',this,'C')" data-val="B"><div class="opt-letter">B</div>Les invasions barbares ont cause la chute de Rome.</div>
+        <div class="option" onclick="mcq('l4',this,'C')" data-val="C"><div class="opt-letter">C</div>La chute de Rome etait une transformation lente plutot qu'un effondrement violent.</div>
+        <div class="option" onclick="mcq('l4',this,'C')" data-val="D"><div class="opt-letter">D</div>Les frontieres de Rome etaient trop difficiles a defendre.</div>
+      </div><div class="feedback" id="l4-fb"></div></div>
+    </div>
+  </div>
+
+  <!-- ERREURS -->
+  <div class="section" id="section-errors">
+    <div class="ex-card">
+      <div class="ex-header"><span class="ex-badge badge-g">Trouve l'Erreur</span><div><div class="ex-title">Clique sur le mot incorrect</div><div class="ex-sub">Chaque phrase contient une erreur — trouve-la et clique dessus</div></div></div>
+
+      <div class="question">
+        <div class="q-label"><div class="q-num">1</div>Clique sur le mot incorrect :</div>
+        <div class="error-sentence" id="err1">
+          <span class="error-word" onclick="pickErr('err1',this,'it')">The</span> <span class="error-word" onclick="pickErr('err1',this,'it')">text</span> <span class="error-word" onclick="pickErr('err1',this,'it')">argues</span> <span class="error-word" onclick="pickErr('err1',this,'it')">than</span> <span class="error-word" onclick="pickErr('err1',this,'it')">Rome</span> <span class="error-word" onclick="pickErr('err1',this,'it')">fell</span> <span class="error-word" onclick="pickErr('err1',this,'it')">gradually.</span>
+        </div>
+        <div class="feedback" id="err1-fb"></div>
+      </div>
+
+      <div class="question">
+        <div class="q-label"><div class="q-num">2</div>Clique sur le mot incorrect :</div>
+        <div class="error-sentence" id="err2">
+          <span class="error-word" onclick="pickErr('err2',this,'have')">It</span> <span class="error-word" onclick="pickErr('err2',this,'have')">have</span> <span class="error-word" onclick="pickErr('err2',this,'have')">been</span> <span class="error-word" onclick="pickErr('err2',this,'have')">shown</span> <span class="error-word" onclick="pickErr('err2',this,'have')">that</span> <span class="error-word" onclick="pickErr('err2',this,'have')">social</span> <span class="error-word" onclick="pickErr('err2',this,'have')">media</span> <span class="error-word" onclick="pickErr('err2',this,'have')">affects</span> <span class="error-word" onclick="pickErr('err2',this,'have')">sleep.</span>
+        </div>
+        <div class="feedback" id="err2-fb"></div>
+      </div>
+
+      <div class="question">
+        <div class="q-label"><div class="q-num">3</div>Clique sur le mot incorrect :</div>
+        <div class="error-sentence" id="err3">
+          <span class="error-word" onclick="pickErr('err3',this,'debating')">The</span> <span class="error-word" onclick="pickErr('err3',this,'debating')">causes</span> <span class="error-word" onclick="pickErr('err3',this,'debating')">of</span> <span class="error-word" onclick="pickErr('err3',this,'debating')">Rome's</span> <span class="error-word" onclick="pickErr('err3',this,'debating')">fall</span> <span class="error-word" onclick="pickErr('err3',this,'debating')">are</span> <span class="error-word" onclick="pickErr('err3',this,'debating')">debating</span> <span class="error-word" onclick="pickErr('err3',this,'debating')">by</span> <span class="error-word" onclick="pickErr('err3',this,'debating')">historians.</span>
+        </div>
+        <div class="feedback" id="err3-fb"></div>
+      </div>
+
+      <div class="question">
+        <div class="q-label"><div class="q-num">4</div>Clique sur le mot incorrect :</div>
+        <div class="error-sentence" id="err4">
+          <span class="error-word" onclick="pickErr('err4',this,'but')">Although</span> <span class="error-word" onclick="pickErr('err4',this,'but')">Rome</span> <span class="error-word" onclick="pickErr('err4',this,'but')">was</span> <span class="error-word" onclick="pickErr('err4',this,'but')">powerful,</span> <span class="error-word" onclick="pickErr('err4',this,'but')">but</span> <span class="error-word" onclick="pickErr('err4',this,'but')">it</span> <span class="error-word" onclick="pickErr('err4',this,'but')">eventually</span> <span class="error-word" onclick="pickErr('err4',this,'but')">fell.</span>
+        </div>
+        <div class="feedback" id="err4-fb"></div>
+      </div>
+
+      <div class="question">
+        <div class="q-label"><div class="q-num">5</div>Clique sur le mot incorrect :</div>
+        <div class="error-sentence" id="err5">
+          <span class="error-word" onclick="pickErr('err5',this,'can')">She</span> <span class="error-word" onclick="pickErr('err5',this,'can')">can</span> <span class="error-word" onclick="pickErr('err5',this,'can')">speaks</span> <span class="error-word" onclick="pickErr('err5',this,'can')">three</span> <span class="error-word" onclick="pickErr('err5',this,'can')">languages</span> <span class="error-word" onclick="pickErr('err5',this,'can')">fluently.</span>
+        </div>
+        <div class="feedback" id="err5-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHRONO -->
+  <div class="section" id="section-timer">
+    <div class="timer-card">
+      <div style="font-size:11px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px;">Chronometre TOEFL</div>
+      <div class="timer-display" id="timer-display">20:00</div>
+      <div class="timer-label" id="timer-label">Integrated Writing — 20 minutes</div>
+      <div class="timer-btns">
+        <button class="timer-btn primary" id="timer-start-btn" onclick="startTimer()">&#9654; Demarrer</button>
+        <button class="timer-btn" onclick="pauseTimer()">&#9646;&#9646; Pause</button>
+        <button class="timer-btn" onclick="resetTimer()">&#8635; Reset</button>
+      </div>
+      <div class="timer-phases">
+        <div class="phase active" onclick="setPhase(20*60,'Integrated Writing — 20 minutes',this)">
+          <div class="phase-name">Integrated</div>
+          <div class="phase-time">20:00</div>
+          <div class="phase-desc">Writing T1</div>
+        </div>
+        <div class="phase" onclick="setPhase(10*60,'Discussion Writing — 10 minutes',this)">
+          <div class="phase-name">Discussion</div>
+          <div class="phase-time">10:00</div>
+          <div class="phase-desc">Writing T2</div>
+        </div>
+        <div class="phase" onclick="setPhase(45,'Speaking T1 — 45 secondes',this)">
+          <div class="phase-name">Speaking T1</div>
+          <div class="phase-time">0:45</div>
+          <div class="phase-desc">Reponse</div>
+        </div>
+        <div class="phase" onclick="setPhase(60,'Speaking T2 — 60 secondes',this)">
+          <div class="phase-name">Speaking T2</div>
+          <div class="phase-time">1:00</div>
+          <div class="phase-desc">Reponse</div>
+        </div>
+        <div class="phase" onclick="setPhase(15,'Preparation Speaking — 15 secondes',this)">
+          <div class="phase-name">Prep. Speaking</div>
+          <div class="phase-time">0:15</div>
+          <div class="phase-desc">Preparation</div>
+        </div>
+        <div class="phase" onclick="setPhase(18*60,'Reading — 18 minutes par passage',this)">
+          <div class="phase-name">Reading</div>
+          <div class="phase-time">18:00</div>
+          <div class="phase-desc">1 passage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main -->
+
+<script>
+// ══ SCORE ══
+var correct=0,wrong=0,total=0,answered={};
+function upd(){
+  document.getElementById('correct-count').textContent=correct;
+  document.getElementById('wrong-count').textContent=wrong;
+  document.getElementById('total-count').textContent=total;
+  var pct=total>0?Math.round(correct/total*100):0;
+  document.getElementById('session-score').textContent=pct+'%';
+  document.getElementById('progress').style.width=Math.min(pct,100)+'%';
+}
+
+// ══ MCQ ══
+var FB={
+  g1:"Social media HAS BEEN LINKED — present perfect passif. It/social media = singulier = has.",
+  g2:"It HAS BEEN SHOWN — It = singulier = has, jamais have.",
+  g3:"ARE DEBATED — passif = BE + PP. Jamais BE + -ing.",
+  g4:"Dark matter IS BEING STUDIED — present continu passif = is being + PP.",
+  g5:"IT CAN BE ARGUED — modal passif = modal + be + PP. Jamais modal sans be.",
+  g6:"IT CAN BE ARGUED — modal passif = modal + be + PP.",
+  s1:"ALTHOUGH — concession : bien que Rome soit puissante, elle est tombee.",
+  s2:"GIVEN THAT — cause evidente : etant donne que les preuves sont limitees.",
+  s3:"PROVIDED THAT — condition : a condition que les gouvernements investissent.",
+  s4:"WHILE — contraste entre deux groupes d'historiens.",
+  s5:"AS LONG AS — condition dans le temps : tant que tu travailles.",
+  s6:"C est incorrecte — jamais although + but dans la meme phrase.",
+  s7:"EVEN THOUGH doit etre present. Ex : Scholars remained cautious even though the evidence was compelling.",
+  s8:"WHEREAS ou WHILE — les deux expriment un contraste.",
+  m1:"MAY — possibilite dans le passe = may + have + PP.",
+  m2:"WOULD — conditionnel passe type 3 = would + have + PP.",
+  m3:"CAN — hedging : it can be argued that... Standard academique C1.",
+  m4:"MUST — certitude logique dans le passe = must + have + PP.",
+  m5:"C est incorrecte — modal + base verbale, jamais de s. Can speak.",
+  m6:"SHOULD HAVE PUBLISHED — reproche dans le passe = should + have + PP.",
+  m7:"WOULD HAVE SURVIVED IF — conditionnel passe = would + have + PP.",
+  m8:"SHOULD — obligation non respectee dans le passe = should + have + PP.",
+  v1:"SCHOLARS = chercheurs / universitaires. Tres frequent dans les passages TOEFL.",
+  v2:"UNDERMINE = remettre en cause / affaiblir. This undermines the argument.",
+  v3:"B est correct — contend + that + phrase. Jamais contend + nom seul.",
+  v4:"MUTUALLY BENEFICIAL = benefique pour les deux parties.",
+  v5:"THAT — apres argues (verbe de rapport) = conjonction that.",
+  v6:"THAN — apres more gradual (comparatif) = than.",
+  v7:"PROCESS — faux ami. En anglais process, pas processus.",
+  v8:"SUBSEQUENT = qui suit / ulterieur. Frequent dans les passages TOEFL.",
+  r1:"B — resume l'essentiel : preuves accumulees + scientifiques abandonnent la vision geocentrique.",
+  r2:"C est fausse — exclusively est presque toujours un piege au TOEFL.",
+  r3:"THAT — apres argues (verbe de rapport).",
+  r4:"THAN — apres more gradual (comparatif).",
+  r5:"B — resume correctement : stabilite = systemes administratifs, pas militaire.",
+  r6:"THAT — apres it has been shown.",
+  sp1:"FIRST — First and foremost = tout d'abord. Expression figee a memoriser.",
+  sp2:"FURTHERMORE — ajouter un argument supplementaire.",
+  sp3:"THEREFORE — conclusion logique. Therefore, I strongly believe that...",
+  l1:"B — la conference presente une vision nuancee, pas une seule cause.",
+  l2:"HOWEVER — signal de contraste / changement d'idee. A noter immediatement.",
+  l3:"B — les tribus se sont integrees, pas detruites.",
+  l4:"C — derniere phrase du prof : transformation lente, pas effondrement violent.",
+  err1:"THAN → THAT. Apres argues = conjonction that, jamais than.",
+  err2:"HAVE → HAS. It = singulier = has toujours.",
+  err3:"DEBATING → DEBATED. Passif = be + participe passe, pas be + -ing.",
+  err4:"BUT a supprimer. Although + but = erreur classique francophone.",
+  err5:"SPEAKS → SPEAK. Modal + base verbale, jamais de s."
+};
+
+function mcq(qid,el,correct_val){
+  if(answered[qid])return;
+  var chosen=el.getAttribute('data-val');
+  var opts=document.querySelectorAll('#'+qid+'-opts .option');
+  opts.forEach(function(o){
+    o.style.pointerEvents='none';
+    if(o.getAttribute('data-val')===correct_val)o.classList.add('correct');
+  });
+  if(chosen===correct_val){el.classList.add('correct');showFB(qid,true);}
+  else{el.classList.add('wrong');showFB(qid,false);}
+  answered[qid]=true;
+  if(chosen===correct_val)correct++;else wrong++;
+  total++;upd();
+}
+
+function chkFill(qid,a1,a2){
+  if(answered[qid])return;
+  var inp=document.getElementById(qid+'-ans');
+  var val=inp.value.toLowerCase().trim().replace(/[.,!?]/g,'');
+  var ok=val.includes(a1.toLowerCase())||(a2&&val.includes(a2.toLowerCase()));
+  inp.classList.add(ok?'correct':'wrong');
+  showFB(qid,ok);
+  answered[qid]=true;
+  if(ok)correct++;else wrong++;
+  total++;upd();
+}
+
+function showFB(qid,ok){
+  var fb=document.getElementById(qid+'-fb');if(!fb)return;
+  fb.className='feedback show '+(ok?'correct':'wrong');
+  fb.innerHTML=(ok?'&#10003; Correct ! ':'&#10007; Pas tout a fait. ')+(FB[qid]||'');
+}
+
+// ══ ERROR FINDER ══
+var errAnswers={err1:'than',err2:'have',err3:'debating',err4:'but',err5:'speaks'};
+function pickErr(sid,el,correctWord){
+  var words=document.querySelectorAll('#'+sid+' .error-word');
+  words.forEach(function(w){w.style.pointerEvents='none';});
+  var clicked=el.textContent.replace(/[.,!?]/g,'').toLowerCase().trim();
+  var isCorrect=clicked===correctWord.toLowerCase();
+  el.classList.add(isCorrect?'correct-pick':'wrong-pick');
+  if(!isCorrect){
+    words.forEach(function(w){
+      if(w.textContent.replace(/[.,!?]/g,'').toLowerCase().trim()===correctWord.toLowerCase())
+        w.classList.add('correct-pick');
+    });
+  }
+  var fb=document.getElementById(sid+'-fb');
+  fb.className='feedback show '+(isCorrect?'correct':'wrong');
+  fb.innerHTML=(isCorrect?'&#10003; Correct ! ':'&#10007; Pas tout a fait. ')+(FB[sid]||'');
+  if(!answered[sid]){
+    if(isCorrect)correct++;else wrong++;
+    answered[sid]=true;total++;upd();
+  }
+}
+
+// ══ SECTIONS ══
+function showSec(name,btn){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('section-'+name).classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+
+// ══ WRITING CHECKER ══
+function analyzeWriting(){
+  var txt=document.getElementById('writing-input').value;
+  var words=txt.trim().split(/\s+/).filter(function(w){return w.length>0;});
+  var wc=words.length;
+  document.getElementById('wc').textContent=wc;
+  var txtL=txt.toLowerCase();
+  setDot('dot-structure',txt.indexOf('However')>-1||txt.indexOf('however')>-1,'Structure : intro + However present');
+  setDot('dot-length',wc>=150&&wc<=225,'Longueur : '+wc+' mots (150-225 requis)');
+  setDot('dot-however',txtL.indexOf('however')>-1,'However present');
+  setDot('dot-contends',txtL.indexOf('argues')>-1||txtL.indexOf('contends')>-1||txtL.indexOf('maintains')>-1,'Verbes de rapport presents');
+  setDot('dot-that',txtL.indexOf('argues that')>-1||txtL.indexOf('contends that')>-1||txtL.indexOf('suggests that')>-1,'argues that / contends that present');
+  setDot('dot-furthermore',txtL.indexOf('furthermore')>-1||txtL.indexOf('moreover')>-1||txtL.indexOf('additionally')>-1,'Connecteur d\'ajout present');
+  setDot('dot-noopinion',txtL.indexOf('i think')===-1&&txtL.indexOf('i believe')===-1,'Pas d\'opinion personnelle (I think / I believe)');
+}
+function setDot(id,ok,label){
+  var d=document.getElementById(id);
+  var t=document.getElementById(id.replace('dot-','txt-'));
+  if(ok){d.className='check-dot dot-ok';}else{d.className='check-dot dot-bad';}
+  if(t&&label)t.textContent=label;
+}
+
+// ══ SPEAKING QUESTIONS ══
+var spQuestions=[
+  "Do you prefer studying alone or with others? Why?",
+  "Is it better to live in a city or in the countryside?",
+  "Should students be required to study a foreign language?",
+  "Do you think social media has had a positive or negative impact on society?",
+  "Is it better to have a stable career or to change jobs frequently?",
+  "Should governments invest more in science or in the arts?",
+  "Do you prefer learning from books or from real-life experience?",
+  "Is it important to study subjects you are passionate about, or subjects that lead to good careers?",
+  "Do you think technology has made people more or less connected?",
+  "Should universities prioritise practical skills or theoretical knowledge?"
+];
+var spIdx=0;
+function newQuestion(){
+  spIdx=(spIdx+1)%spQuestions.length;
+  document.getElementById('speaking-q').textContent='"'+spQuestions[spIdx]+'"';
+}
+function showTemplate(){
+  var fb=document.getElementById('speaking-tip-fb');
+  fb.className='feedback show correct';
+  fb.innerHTML='<b>Template T1 :</b> "In my opinion, [POSITION]. First and foremost, [ARG1]. For instance, [EXEMPLE CONCRET]. Furthermore, [ARG2]. Therefore, I strongly believe that [POSITION REFORMULEE]."<br><b>Piege :</b> Position claire en 3 secondes. Ne dis jamais "it depends".';
+}
+
+// ══ FLASHCARDS ══
+var flashCards=[
+  {w:"undermine",d:"Remettre en cause / affaiblir un argument",e:"This evidence undermines the reading's argument."},
+  {w:"contend",d:"Soutenir / affirmer (verbe de rapport)",e:"The lecturer contends that Rome fell gradually."},
+  {w:"scholars",d:"Chercheurs / universitaires",e:"Scholars generally agree that domestication began 15,000 years ago."},
+  {w:"mutually beneficial",d:"Benefique pour les deux parties",e:"Domestication was a mutually beneficial process."},
+  {w:"subsequent",d:"Ulterieur / qui suit",e:"Subsequent research confirmed the initial findings."},
+  {w:"deliberate",d:"Delibere / intentionnel",e:"Domestication may not have been a deliberate strategy."},
+  {w:"facilitate",d:"Faciliter / rendre possible",e:"Trade routes facilitated the spread of the disease."},
+  {w:"nuanced",d:"Nuance / subtil",e:"The picture is more nuanced than the reading suggests."},
+  {w:"prevalent",d:"Repandu / frequent",e:"The belief was prevalent across many cultures."},
+  {w:"attribute to",d:"Attribuer a / imputer a",e:"Historians attribute Rome's fall to multiple factors."},
+  {w:"predominantly",d:"Principalement / en majorite",e:"The empire was predominantly agricultural."},
+  {w:"acknowledge",d:"Reconnaitre / admettre",e:"The author acknowledges that other theories exist."},
+  {w:"gradual",d:"Progressif / graduel",e:"The decline was more gradual than historians thought."},
+  {w:"compound",d:"Compose chimique / complexe",e:"Researchers isolated the active compound from the mould."},
+  {w:"harnessing",d:"Utilisation / exploitation",e:"Harnessing animal labour accelerated development."},
+  {w:"compelled",d:"Contraint / force",e:"Scientists were compelled to abandon the old theory."},
+  {w:"counterparts",d:"Homologues / equivalents",e:"Domesticated animals differ from their wild counterparts."},
+  {w:"casts doubt on",d:"Remet en question",e:"The lecturer casts doubt on the reading's main argument."},
+  {w:"emphasise",d:"Souligner / insister sur",e:"The lecturer emphasises the gradual nature of the decline."},
+  {w:"disproportionately",d:"De facon disproportionnee",e:"The effects disproportionately affected the urban working class."}
+];
+var flashIdx=0,revealed=false;
+document.getElementById('flash-total').textContent=flashCards.length;
+function showFlash(){
+  var c=flashCards[flashIdx];
+  document.getElementById('flash-word').textContent=c.w;
+  document.getElementById('flash-def').textContent=c.d;
+  document.getElementById('flash-ex').textContent='"'+c.e+'"';
+  document.getElementById('flash-num').textContent=flashIdx+1;
+  var fc=document.getElementById('flashcard');
+  fc.classList.remove('revealed');
+  revealed=false;
+}
+function revealFlash(){
+  document.getElementById('flashcard').classList.toggle('revealed');
+  revealed=!revealed;
+}
+function nextFlash(){flashIdx=(flashIdx+1)%flashCards.length;showFlash();}
+function prevFlash(){flashIdx=(flashIdx-1+flashCards.length)%flashCards.length;showFlash();}
+
+// ══ TIMER ══
+var timerSecs=20*60,timerInt=null,timerRunning=false;
+function fmtTime(s){var m=Math.floor(s/60),sec=s%60;return m+':'+(sec<10?'0':'')+sec;}
+function startTimer(){
+  if(timerRunning)return;
+  timerRunning=true;
+  document.getElementById('timer-start-btn').textContent='En cours...';
+  timerInt=setInterval(function(){
+    timerSecs--;
+    document.getElementById('timer-display').textContent=fmtTime(timerSecs);
+    if(timerSecs<=0){clearInterval(timerInt);timerRunning=false;document.getElementById('timer-display').textContent='STOP !';document.getElementById('timer-label').textContent='Temps ecoule !';}
+  },1000);
+}
+function pauseTimer(){clearInterval(timerInt);timerRunning=false;document.getElementById('timer-start-btn').textContent='&#9654; Reprendre';}
+function resetTimer(){clearInterval(timerInt);timerRunning=false;document.getElementById('timer-display').textContent=fmtTime(timerSecs);document.getElementById('timer-start-btn').textContent='&#9654; Demarrer';}
+function setPhase(secs,label,el){
+  clearInterval(timerInt);timerRunning=false;timerSecs=secs;
+  document.getElementById('timer-display').textContent=fmtTime(secs);
+  document.getElementById('timer-label').textContent=label;
+  document.getElementById('timer-start-btn').textContent='&#9654; Demarrer';
+  document.querySelectorAll('.phase').forEach(function(p){p.classList.remove('active');});
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
